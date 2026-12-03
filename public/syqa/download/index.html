@@ -1,7 +1,101 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SYQA VPN ডাউনলোড</title>
-<style>body{margin:0;background:#082a22;color:#eef8ef;font:1rem/1.65 system-ui,sans-serif}main{max-width:38rem;margin:auto;padding:2.5rem 1.25rem}h1{color:#f0cf82}section{margin:1rem 0;padding:1.2rem;border:1px solid #3c6758;border-radius:1rem}a{color:#a7e8ca}.button{display:inline-block;padding:.55rem .85rem;border-radius:.6rem;background:#18483b}h2{margin-top:0}</style></head>
-<body><main><h1>SYQA VPN ডাউনলোড</h1><p>টেস্ট বিল্ড ডাউনলোড করতে SYQA VPN-এর GitHub রিপোজিটরিতে অ্যাক্সেস এবং GitHub লগইন লাগবে।</p>
-<section><h2>Android</h2><p>Android 7.0 বা পরের ভার্সন। ZIP খুলে APK ইনস্টল করুন।</p><a class="button" href="https://github.com/soverixnet-design/SYQA-VPN/actions/runs/47196257606/artifacts/15771095262">Android APK ZIP</a></section>
-<section><h2>Windows</h2><p>WireGuard for Windows ইনস্টল করুন। ZIP খুলে README অনুসরণ করুন।</p><a class="button" href="https://github.com/soverixnet-design/SYQA-VPN/actions/runs/47199509748/artifacts/15770194839">Windows টেস্ট ZIP</a></section>
-<p><a href="/syqa/privacy/">Privacy Policy</a></p></main></body></html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#061e17">
+  <link rel="icon" href="./syqa-shield.webp" type="image/webp">
+  <title>SYQA VPN ডাউনলোড</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #f0cd83;
+      --mint: #a4e7c7;
+      --muted: #b4c9bd;
+      --border: #2e5144;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #f3fbf6;
+      background: radial-gradient(ellipse at 50% 0%, #184d37 0%, #09271e 42%, #041711 82%);
+      font: 1rem/1.65 system-ui, sans-serif;
+    }
+    main { max-width: 62rem; margin: auto; padding: 3rem 1.25rem 1.5rem; }
+    header { text-align: center; padding-bottom: 2rem; }
+    .shield { display: block; width: clamp(8.5rem, 22vw, 11rem); height: auto; margin: auto; filter: drop-shadow(0 10px 24px #020e0abb); }
+    h1 { margin: .25rem 0 0; color: var(--gold); font-size: clamp(1.85rem, 5vw, 3rem); line-height: 1.25; }
+    header p { margin: .55rem 0 0; color: var(--muted); }
+    .devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+    .device {
+      display: flex; flex-direction: column; min-width: 0; padding: 1.45rem;
+      border: 1px solid var(--border); border-radius: 1.2rem;
+      background: linear-gradient(145deg, #123b30, #09271e);
+      box-shadow: 0 12px 30px #030e0a50;
+    }
+    .platform { display: flex; align-items: center; gap: .75rem; }
+    .device-symbol {
+      display: inline-grid; place-items: center; flex: 0 0 2.6rem; height: 2.6rem;
+      color: var(--mint); background: #193f33; border-radius: .72rem;
+    }
+    .phone, .computer { position: relative; display: block; border: 2px solid currentColor; }
+    .phone { width: .8rem; height: 1.25rem; border-radius: .2rem; }
+    .phone::after { content: ''; position: absolute; width: .24rem; height: 1px; background: currentColor; bottom: .1rem; left: 50%; transform: translateX(-50%); }
+    .computer { width: 1.2rem; height: .83rem; border-radius: .13rem; }
+    .computer::after { content: ''; position: absolute; width: 1.33rem; height: 2px; background: currentColor; bottom: -.3rem; left: 50%; transform: translateX(-50%); border-radius: 2px; }
+    h2 { margin: 0; font-size: 1.3rem; }
+    .platform p { margin: 0; font-size: .85rem; color: var(--muted); }
+    .instructions { margin: 1rem 0 1.25rem; color: var(--muted); }
+    .button {
+      display: flex; align-items: center; justify-content: center; gap: .65rem;
+      margin-top: auto; min-height: 3rem; padding: .65rem .85rem;
+      color: #11291b; background: var(--gold); border-radius: .75rem;
+      font-weight: 750; text-decoration: none;
+    }
+    .button:hover { background: #ffe2a6; }
+    .download-icon { position: relative; width: 1.1rem; height: .98rem; display: inline-block; flex: 0 0 1.1rem; }
+    .download-icon::before {
+      content: '↓'; position: absolute; left: 0; right: 0; top: -.43rem; text-align: center; font: bold 1.18rem/1 sans-serif;
+    }
+    .download-icon::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: .4rem;
+      border: 2px solid currentColor; border-top: 0; border-radius: 0 0 .15rem .15rem;
+    }
+    a { color: var(--mint); }
+    a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+    .access-note { margin: 1.25rem 0 0; padding: .85rem 1rem; border-left: 2px solid var(--gold); background: #112d24; color: var(--muted); }
+    footer { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; margin-top: 1.4rem; font-size: .9rem; }
+    @media (max-width: 40rem) { main { padding-top: 1.5rem; } .device { padding: 1.15rem; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <img class="shield" src="./syqa-shield.webp" width="256" height="256" alt="">
+      <h1>SYQA VPN ডাউনলোড</h1>
+      <p>তোমার ডিভাইসের জন্য টেস্ট বিল্ড বেছে নাও।</p>
+    </header>
+    <div class="devices">
+      <section class="device" aria-labelledby="android">
+        <div class="platform">
+          <span class="device-symbol" aria-hidden="true"><span class="phone"></span></span>
+          <div><h2 id="android">Android</h2><p>Android 7.0 বা পরের ভার্সন</p></div>
+        </div>
+        <p class="instructions">ZIP খুলে ভেতরের APK ফাইলটি ইনস্টল করো।</p>
+        <a class="button" href="https://github.com/soverixnet-design/SYQA-VPN/actions/runs/47196257606/artifacts/15771095262"><span class="download-icon" aria-hidden="true"></span> Android APK ডাউনলোড</a>
+      </section>
+      <section class="device" aria-labelledby="windows">
+        <div class="platform">
+          <span class="device-symbol" aria-hidden="true"><span class="computer"></span></span>
+          <div><h2 id="windows">Windows</h2><p>ল্যাপটপ ও ডেস্কটপ</p></div>
+        </div>
+        <p class="instructions">আগে <a href="https://www.wireguard.com/install/">WireGuard for Windows</a> ইনস্টল করো। তারপর ZIP খুলে README অনুসরণ করো।</p>
+        <a class="button" href="https://github.com/soverixnet-design/SYQA-VPN/actions/runs/47199509748/artifacts/15770194839"><span class="download-icon" aria-hidden="true"></span> Windows ZIP ডাউনলোড</a>
+      </section>
+    </div>
+    <p class="access-note">দুইটি টেস্ট ফাইল ডাউনলোড করতে GitHub লগইন ও SYQA VPN-এর প্রাইভেট রিপোজিটরিতে অ্যাক্সেস লাগবে।</p>
+    <footer><a href="/syqa/privacy/">Privacy Policy</a><a href="mailto:soverixnet@gmail.com">যোগাযোগ</a></footer>
+  </main>
+</body>
+</html>
