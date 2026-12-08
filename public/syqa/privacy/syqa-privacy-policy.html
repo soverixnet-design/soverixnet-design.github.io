@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SYQA VPN Privacy Policy — how Soverixnet handles data in SYQA VPN for Android.">
+  <title>SYQA VPN Privacy Policy</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #f2f2f5;
+      background: radial-gradient(ellipse at 50% 0%, #1c1c28 0%, #0b0b10 55%, #07070a 100%);
+      font: 1rem/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    main { max-width: 46rem; margin: auto; padding: 2.5rem 1.25rem 3.5rem; }
+    header { text-align: center; padding-bottom: 1rem; border-bottom: 1px solid #d4af37; margin-bottom: 2rem; }
+    .badge {
+      display: inline-block; padding: .2rem .8rem; border: 1px solid #d4af37; border-radius: 999px;
+      color: #d4af37; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase;
+    }
+    h1 { color: #d4af37; line-height: 1.2; margin: .8rem 0 .4rem; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+    .meta { color: #b8b8c8; margin: .2rem 0; }
+    h2 { color: #d4af37; margin-top: 2.2rem; line-height: 1.3; font-size: 1.25rem; }
+    p, li { color: #e8e8ee; }
+    a { color: #d4af37; }
+    code {
+      background: #1a1a26; border: 1px solid #2c2c3d; border-radius: .35rem;
+      padding: .05rem .35rem; font-size: .92em; word-break: break-all;
+    }
+    ul { padding-left: 1.3rem; }
+    li { margin: .35rem 0; }
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; }
+    th, td { border: 1px solid #2c2c3d; padding: .6rem .7rem; text-align: left; vertical-align: top; }
+    th { color: #d4af37; background: #14141f; }
+    footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #2c2c3d; color: #b8b8c8; font-size: .9rem; text-align: center; }
+    @media (max-width: 560px) {
+      main { padding: 1.8rem 1rem 2.5rem; }
+      table { font-size: .85rem; }
+      th, td { padding: .45rem .5rem; }
+    }
+  </style>
+</head>
+<body><main>
+  <header>
+    <span class="badge">SYQA VPN</span>
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective date: <strong>December 9, 2026</strong> — Version 2.0</p>
+    <p class="meta">This version replaces the policy dated December 4, 2026.</p>
+  </header>
+
+  <p>Soverixnet ("we", "us") operates SYQA VPN for Android ("the app", "the service").
+  Contact for any privacy question or request: <a href="mailto:soverixnet@gmail.com">soverixnet@gmail.com</a>.</p>
+
+  <h2>Summary</h2>
+  <ul>
+    <li><strong>No account.</strong> SYQA VPN works without registration, a username, an email address or a password.</li>
+    <li><strong>Random installation ID.</strong> The app creates a random ID on your device and sends it with your device model to count installations and measure server usage. It is not your phone number, IMEI or any hardware identifier.</li>
+    <li><strong>WireGuard keys.</strong> The app generates a key pair on your device. Only the public key is sent to our service. The private key never leaves your device.</li>
+    <li><strong>No browsing history collected by the app.</strong> The app and our control plane do not record your browsing history, the websites you visit, or the contents of your internet traffic.</li>
+    <li><strong>Ads.</strong> The app shows ads from Google AdMob and its mediation partners. They may collect device information and the advertising ID to show and measure ads.</li>
+    <li><strong>Free public servers.</strong> If you choose a VPN Gate server, your traffic goes through a volunteer-operated server with its own data practices.</li>
+  </ul>
+
+  <h2>1. Information the app collects</h2>
+
+  <h2>1.1 Installation and usage reports</h2>
+  <p>When the app opens, and every 60 seconds while you are connected to a SYQA WireGuard server, the app sends a small usage report to our admin service (<code>syqa-vpn-admin.soverixnet.workers.dev</code>):</p>
+  <ul>
+    <li>A <strong>random installation ID</strong> — a UUID generated on your device the first time the app runs. It identifies the app installation, not you or your phone.</li>
+    <li>Your <strong>device model</strong> (for example "Pixel 8" or "Galaxy A54").</li>
+    <li>While connected, the <strong>WireGuard peer ID</strong> of your session.</li>
+  </ul>
+  <p>These reports are stored as monthly usage records (month, installation ID, device model, last-seen time, VPN time, peer ID, server ID). We use them to count active installations, understand how our servers are used, and measure total VPN hours. There is <strong>no automatic expiry</strong> for monthly usage records; they are kept until deleted on request (see section 9).</p>
+
+  <h2>1.2 WireGuard peer registration</h2>
+  <p>To connect you to a SYQA WireGuard server, the app sends the server your <strong>public key</strong> and receives a peer registration in return: a peer ID, a VPN address (for example <code>10.6.0.5</code>), the server's public key, the server endpoint and the DNS setting. Your <strong>private key never leaves your device</strong>.</p>
+  <p>When you disconnect, the app asks the service to remove the peer registration (best effort). Peer registrations are operational data: they exist only so the VPN connection can work.</p>
+
+  <h2>1.3 Premium codes</h2>
+  <p>Premium access is unlocked with a one-time code issued by the admin. When you enter a code, the app sends only the code itself to our API to check it. No name, email or payment information is collected by the app for premium access. The code and the premium flag are stored on your device.</p>
+
+  <h2>1.4 Server lists</h2>
+  <p>The app fetches the list of available servers from our API (<code>syqa-vpn-api.soverixnet.workers.dev</code>). Fetching a server list does not send us any personal information beyond the standard network request.</p>
+
+  <h2>2. Information the app does NOT collect</h2>
+  <p>The app does not collect, and our usage records do not contain:</p>
+  <ul>
+    <li>Your browsing history, the websites you visit, or the contents of your internet traffic</li>
+    <li>DNS query logs from the app (for WireGuard connections, DNS is handled by the resolver configured for your connection — Cloudflare <code>1.1.1.1</code> by default on our servers)</li>
+    <li>Your phone number, IMEI, SIM information or contacts</li>
+    <li>Your precise location (the app does not request location permission)</li>
+    <li>Your photos, files or other apps' data</li>
+  </ul>
+
+  <h2>3. How the VPN handles your traffic</h2>
+  <p>While you are connected, your internet traffic is routed through the server you selected. A VPN server must handle the destination address of each connection in order to route it. We do not use that information to build browsing profiles, and we do not sell it.</p>
+  <p>Our servers are hosted by DigitalOcean (WireGuard servers) and traffic for some connection types is routed through Cloudflare's network (see section 6). Those providers process data only to deliver the service.</p>
+
+  <h2>4. Free public servers (VPN Gate)</h2>
+  <p>The app also lists free public servers from VPN Gate. If you choose one of these, your traffic goes through a server run by a volunteer operator, not by Soverixnet. Volunteer operators have their own data practices, including their own logging. Please review the <a href="https://www.vpngate.net/en/about_abuse.aspx">VPN Gate logging information</a> before using a public server. OpenVPN connections to these servers are handled inside SYQA VPN.</p>
+
+  <h2>5. Other connection types (VLESS / TLS)</h2>
+  <p>Some servers connect over VLESS or TLS. These connections are routed through Cloudflare's network to our server. Cloudflare processes the data only to deliver the connection.</p>
+
+  <h2>6. Advertising</h2>
+  <p>SYQA VPN is free to use and supported by advertising. The app shows interstitial ads (for example, when you connect) using <strong>Google AdMob</strong> with mediation partners: <strong>Meta Audience Network, Unity Ads, AppLovin and ironSource</strong>.</p>
+  <p>These advertising providers may collect device information and the <strong>advertising ID</strong> to show and measure ads. The app declares the advertising-ID permission for this purpose. The app itself does not read your advertising ID for any other reason.</p>
+  <p>You can reset your advertising ID or opt out of personalized ads in your Android settings (Settings → Privacy → Ads). See also <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</p>
+
+  <h2>7. Third parties that process data</h2>
+  <table>
+    <tr><th>Party</th><th>What for</th><th>Data involved</th></tr>
+    <tr><td>Cloudflare</td><td>API, usage records, tunnel routing</td><td>Installation ID, device model, peer ID, connection routing data</td></tr>
+    <tr><td>DigitalOcean</td><td>Hosts the SYQA WireGuard server</td><td>Traffic routed through the server while connected</td></tr>
+    <tr><td>Google AdMob, Meta, Unity Ads, AppLovin, ironSource</td><td>Advertising</td><td>Device information, advertising ID, ad interactions</td></tr>
+    <tr><td>VPN Gate volunteers</td><td>Free public servers (only if you choose one)</td><td>Traffic routed through the volunteer server; their own logging applies</td></tr>
+  </table>
+  <p>We do not sell personal data to anyone.</p>
+
+  <h2>8. Data retention</h2>
+  <ul>
+    <li><strong>Peer registrations:</strong> removed when you disconnect (best effort).</li>
+    <li><strong>Monthly usage records:</strong> kept with no automatic expiry, until you ask us to delete them.</li>
+    <li><strong>Premium codes:</strong> kept by the admin until used or deleted.</li>
+    <li><strong>Advertising data:</strong> kept according to the advertising providers' own policies.</li>
+  </ul>
+
+  <h2>9. Your rights — access and deletion</h2>
+  <p>You can ask us what data we hold about your installation, or ask us to delete it, by emailing <a href="mailto:soverixnet@gmail.com">soverixnet@gmail.com</a>.</p>
+  <p>The app does not display your installation ID, so to help us find the right record please include your <strong>device model and the approximate dates</strong> you used the app. Do not send private keys or passwords — we will never ask for them.</p>
+
+  <h2>10. Children</h2>
+  <p>SYQA VPN is not directed at children under 13, and we do not knowingly collect personal data from children. If you believe a child's data has been sent to us, contact us at <a href="mailto:soverixnet@gmail.com">soverixnet@gmail.com</a> and we will delete it.</p>
+
+  <h2>11. Changes to this policy</h2>
+  <p>We may update this policy when the app changes. The effective date at the top always shows when the current version took effect. If we make a material change, we will update this page.</p>
+
+  <h2>12. Contact</h2>
+  <p>For any question about this policy or your data, email <a href="mailto:soverixnet@gmail.com">soverixnet@gmail.com</a>.</p>
+
+  <footer>SYQA VPN — Soverixnet. Privacy Policy v2.0, effective December 9, 2026.</footer>
+</main></body>
+</html>
