@@ -10,7 +10,7 @@
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body { font-family: -apple-system, "Segoe UI", "Noto Sans Bengali", "Hind Siliguri", "Noto Sans Devanagari", Arial, sans-serif; background:#0b0b12; color:#f2f2f5; line-height:1.7; }
-  body::before { content:""; position:fixed; inset:0; background:radial-gradient(600px 300px at 50% -60px, rgba(245,197,66,.16), transparent 70%), radial-gradient(500px 260px at 50% -40px, rgba(0,200,120,.12), transparent 70%); pointer-events:none; z-index:0; }
+  body::before { content:""; position:fixed; inset:0; background:radial-gradient(600px 300px at 50% -60px, rgba(245,197,66,.14), transparent 70%), radial-gradient(500px 260px at 50% -40px, rgba(0,200,120,.10), transparent 70%); pointer-events:none; z-index:0; }
   .wrap { max-width:720px; margin:0 auto; padding:0 20px 60px; position:relative; z-index:1; }
   nav { display:flex; align-items:center; justify-content:space-between; padding:18px 0 4px; }
   .brand { display:flex; align-items:center; gap:10px; font-size:20px; font-weight:800; letter-spacing:.5px; }
@@ -19,21 +19,47 @@
   .langs { display:flex; gap:6px; }
   .langs button { background:#14141d; color:#cfcfda; border:1px solid #2a2a38; border-radius:999px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; }
   .langs button.active { background:linear-gradient(135deg,#f5c542,#ff8a00); color:#1a1200; border-color:transparent; }
-  .hero { text-align:center; padding:26px 0 10px; }
-  .hero img.logo { width:176px; height:176px; border-radius:36px; border:2px solid rgba(245,197,66,.65); box-shadow:0 0 44px rgba(245,197,66,.4), 0 12px 32px rgba(0,0,0,.5); }
-  .hero h1 { font-size:33px; line-height:1.35; font-weight:800; margin-top:22px; }
-  .hero h1 .gold { color:#f5c542; }
-  .hero p { color:#c6c6d2; font-size:17px; margin:14px 0 26px; }
-  .btn { display:block; width:100%; max-width:420px; margin:10px auto; padding:16px 20px; border-radius:14px; font-size:19px; font-weight:700; text-decoration:none; text-align:center; }
-  .btn-gold { background:linear-gradient(135deg,#f5c542,#ff8a00); color:#1a1200; box-shadow:0 8px 28px rgba(245,197,66,.35); }
+  .apphead { display:flex; gap:16px; align-items:center; margin-top:22px; }
+  .apphead img.logo { width:88px; height:88px; border-radius:20px; border:2px solid rgba(245,197,66,.65); box-shadow:0 0 28px rgba(245,197,66,.35); flex:0 0 88px; }
+  .apphead h1 { font-size:26px; line-height:1.25; font-weight:800; }
+  .apphead .dev { color:#1db954; font-size:14.5px; font-weight:700; margin-top:2px; }
+  .apphead .ads { color:#8a8a98; font-size:13px; margin-top:2px; }
+  .stats { display:flex; margin:22px 0 6px; border-top:1px solid #23232f; border-bottom:1px solid #23232f; padding:14px 0; }
+  .stat { flex:1; text-align:center; }
+  .stat + .stat { border-left:1px solid #23232f; }
+  .stat .big { font-size:19px; font-weight:800; }
+  .stat .stars { color:#5a5a68; font-size:13px; letter-spacing:2px; }
+  .stat .lbl { color:#8a8a98; font-size:12.5px; margin-top:1px; }
+  .btn { display:block; width:100%; max-width:420px; margin:10px auto; padding:15px 20px; border-radius:14px; font-size:19px; font-weight:700; text-decoration:none; text-align:center; }
+  .btn-gold { background:linear-gradient(135deg,#f5c542,#ff8a00); color:#1a1200; box-shadow:0 8px 28px rgba(245,197,66,.35); margin-top:18px; }
   .btn-gold small { display:block; font-size:13px; font-weight:600; opacity:.75; margin-top:2px; }
   .btn-ghost { border:1.5px solid #3a3a48; color:#e8e8ee; background:#14141d; font-size:16px; padding:13px 20px; }
-  .ver { text-align:center; color:#8a8a98; font-size:13px; margin-top:14px; }
-  .badges { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:30px 0 8px; }
+  .ver { text-align:center; color:#8a8a98; font-size:13px; margin-top:12px; }
+  h2 { font-size:21px; margin:36px 0 14px; }
+  h2 .gold { color:#f5c542; }
+  .gallery { display:flex; gap:14px; overflow-x:auto; padding:4px 2px 12px; -webkit-overflow-scrolling:touch; scrollbar-width:thin; }
+  .gallery img { width:200px; height:auto; border-radius:18px; border:1px solid #2a2a38; flex:0 0 auto; box-shadow:0 8px 24px rgba(0,0,0,.45); }
+  .about p { color:#c6c6d2; font-size:16px; }
+  .about .tag { color:#f5c542; font-weight:700; }
+  .ratebox { background:#14141d; border:1px solid #2a2a38; border-radius:16px; padding:20px 18px; }
+  .ratesum { display:flex; gap:20px; align-items:center; }
+  .ratesum .bignum { font-size:52px; font-weight:800; line-height:1; }
+  .ratesum .rmeta { color:#b9b9c4; font-size:14px; }
+  .ratesum .rmeta .stars { color:#5a5a68; font-size:16px; letter-spacing:2px; }
+  .bars { margin-top:16px; }
+  .bar-row { display:flex; align-items:center; gap:10px; font-size:13px; color:#b9b9c4; margin:5px 0; }
+  .bar-row .n { width:12px; text-align:right; }
+  .bar-track { flex:1; height:8px; background:#23232f; border-radius:99px; overflow:hidden; }
+  .bar-fill { height:100%; width:0%; background:linear-gradient(90deg,#f5c542,#ff8a00); border-radius:99px; }
+  .ratewidget { margin-top:18px; border-top:1px solid #23232f; padding-top:16px; text-align:center; }
+  .ratewidget h3 { font-size:16px; margin-bottom:8px; }
+  .tapstars { font-size:34px; letter-spacing:6px; cursor:pointer; user-select:none; }
+  .tapstars span { color:#5a5a68; cursor:pointer; }
+  .tapstars span.on { color:#f5c542; }
+  .ratethanks { color:#1db954; font-size:14px; margin-top:8px; min-height:20px; font-weight:700; }
+  .badges { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:26px 0 8px; }
   .badge { background:#14141d; border:1px solid #2a2a38; border-radius:999px; padding:8px 16px; font-size:14px; color:#e8e8ee; }
   .badge b { color:#f5c542; }
-  h2 { font-size:22px; margin:38px 0 14px; text-align:center; }
-  h2 .gold { color:#f5c542; }
   .steps { display:grid; gap:12px; }
   .step { background:#14141d; border:1px solid #2a2a38; border-radius:14px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start; }
   .step .n { flex:0 0 34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#f5c542,#ff8a00); color:#1a1200; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:17px; }
@@ -49,7 +75,7 @@
   .faq p { color:#b9b9c4; font-size:14.5px; }
   footer { text-align:center; color:#8a8a98; font-size:13px; margin-top:44px; }
   footer a { color:#f5c542; text-decoration:none; }
-  @media (max-width:520px){ .hero h1{font-size:27px;} .hero img.logo{width:150px;height:150px;} .brand{font-size:17px;} }
+  @media (max-width:520px){ .apphead h1{font-size:23px;} .apphead img.logo{width:76px;height:76px;flex-basis:76px;} .gallery img{width:172px;} }
 </style>
 </head>
 <body>
@@ -64,14 +90,61 @@
     </div>
   </nav>
 
-  <section class="hero">
+  <section class="apphead">
     <img class="logo" src="logo.png" alt="SYQA VPN">
-    <h1 data-i18n="heroTitle">দ্রুত, নিরাপদ <span class="gold">ফ্রি VPN</span><br>এক ট্যাপেই কানেক্ট</h1>
-    <p data-i18n="heroSub">বিশ্বের অনেক দেশের সার্ভার — ফ্রিতে ব্যবহার করুন। স্পিড আর কোয়ালিটি অনেক ভালো, গেম খেলার জন্যও দারুণ।</p>
-    <a class="btn btn-gold" href="https://github.com/soverixnet-design/soverixnet-design.github.io/releases/download/syqa-v0.6.3/SYQA-VPN-v063.apk"><span data-i18n="dlAndroid">⬇ Android ডাউনলোড করুন</span><small>APK • v0.6.3 • 42.6 MB</small></a>
-    <a class="btn btn-ghost" href="https://syqa-downloads.soverixnet.workers.dev/windows.zip"><span data-i18n="dlWindows">💻 Windows ডাউনলোড</span></a>
-    <div class="ver" data-i18n="ver">ভার্সন 0.6.3 • Android 8.0+ • আপডেট: ডিসেম্বর ২০২৬</div>
+    <div>
+      <h1>SYQA VPN</h1>
+      <div class="dev">Soverixnet</div>
+      <div class="ads" data-i18n="containsAds">বিজ্ঞাপন আছে</div>
+    </div>
   </section>
+
+  <div class="stats">
+    <div class="stat"><div class="big">—</div><div class="stars">☆☆☆☆☆</div><div class="lbl" data-i18n="noRating">এখনো রেটিং নেই</div></div>
+    <div class="stat"><div class="big">42.6 MB</div><div class="lbl" data-i18n="sizeL">সাইজ</div></div>
+    <div class="stat"><div class="big">0.6.3</div><div class="lbl" data-i18n="versionL">ভার্সন</div></div>
+  </div>
+
+  <a class="btn btn-gold" href="https://github.com/soverixnet-design/soverixnet-design.github.io/releases/download/syqa-v0.6.3/SYQA-VPN-v063.apk"><span data-i18n="installBtn">⬇ ইনস্টল করুন</span><small>APK • v0.6.3 • 42.6 MB</small></a>
+  <a class="btn btn-ghost" href="https://syqa-downloads.soverixnet.workers.dev/windows.zip"><span data-i18n="dlWindows">💻 Windows ডাউনলোড</span></a>
+  <div class="ver" data-i18n="ver">ভার্সন 0.6.3 • Android 8.0+ • আপডেট: ডিসেম্বর ২০২৬</div>
+
+  <h2 data-i18n="screenshotsH">স্ক্রিনশট</h2>
+  <div class="gallery">
+    <img src="shot1.png" alt="SYQA VPN home screen — connecting">
+    <img src="shot2.png" alt="SYQA VPN home screen — servers">
+  </div>
+
+  <section class="about">
+    <h2 data-i18n="aboutH">এই অ্যাপ সম্পর্কে</h2>
+    <p data-i18n="aboutText">বিশ্বের অনেক দেশের সার্ভার — ফ্রিতে ব্যবহার করুন। স্পিড আর কোয়ালিটি অনেক ভালো, গেম খেলার জন্যও দারুণ। এক ট্যাপে কানেক্ট করুন — কোনো ঝামেলা নেই।</p>
+  </section>
+
+  <h2 data-i18n="ratingsH">রেটিং ও রিভিউ</h2>
+  <div class="ratebox">
+    <div class="ratesum">
+      <div class="bignum">—</div>
+      <div class="rmeta">
+        <div class="stars">☆☆☆☆☆</div>
+        <div data-i18n="reviews0">০টি রিভিউ</div>
+        <div data-i18n="noRating2">এখনো কোনো রেটিং আসেনি</div>
+      </div>
+    </div>
+    <div class="bars">
+      <div class="bar-row"><span class="n">5</span><div class="bar-track"><div class="bar-fill"></div></div><span>0</span></div>
+      <div class="bar-row"><span class="n">4</span><div class="bar-track"><div class="bar-fill"></div></div><span>0</span></div>
+      <div class="bar-row"><span class="n">3</span><div class="bar-track"><div class="bar-fill"></div></div><span>0</span></div>
+      <div class="bar-row"><span class="n">2</span><div class="bar-track"><div class="bar-fill"></div></div><span>0</span></div>
+      <div class="bar-row"><span class="n">1</span><div class="bar-track"><div class="bar-fill"></div></div><span>0</span></div>
+    </div>
+    <div class="ratewidget">
+      <h3 data-i18n="rateThis">এই অ্যাপটিকে রেটিং দিন</h3>
+      <div class="tapstars" id="tapstars">
+        <span data-v="1">☆</span><span data-v="2">☆</span><span data-v="3">☆</span><span data-v="4">☆</span><span data-v="5">☆</span>
+      </div>
+      <div class="ratethanks" id="ratethanks"></div>
+    </div>
+  </div>
 
   <div class="badges">
     <div class="badge" data-i18n="b1"><b>১৩</b> দেশের ফ্রি সার্ভার</div>
@@ -110,11 +183,21 @@
 <script>
 var I18N = {
   bn: {
-    heroTitle: 'দ্রুত, নিরাপদ <span class="gold">ফ্রি VPN</span><br>এক ট্যাপেই কানেক্ট',
-    heroSub: 'বিশ্বের অনেক দেশের সার্ভার — ফ্রিতে ব্যবহার করুন। স্পিড আর কোয়ালিটি অনেক ভালো, গেম খেলার জন্যও দারুণ।',
-    dlAndroid: '⬇ Android ডাউনলোড করুন',
+    containsAds: 'বিজ্ঞাপন আছে',
+    noRating: 'এখনো রেটিং নেই',
+    noRating2: 'এখনো কোনো রেটিং আসেনি',
+    sizeL: 'সাইজ',
+    versionL: 'ভার্সন',
+    installBtn: '⬇ ইনস্টল করুন',
     dlWindows: '💻 Windows ডাউনলোড',
     ver: 'ভার্সন 0.6.3 • Android 8.0+ • আপডেট: ডিসেম্বর ২০২৬',
+    screenshotsH: 'স্ক্রিনশট',
+    aboutH: 'এই অ্যাপ সম্পর্কে',
+    aboutText: 'বিশ্বের অনেক দেশের সার্ভার — ফ্রিতে ব্যবহার করুন। স্পিড আর কোয়ালিটি অনেক ভালো, গেম খেলার জন্যও দারুণ। এক ট্যাপে কানেক্ট করুন — কোনো ঝামেলা নেই।',
+    ratingsH: 'রেটিং ও রিভিউ',
+    reviews0: '০টি রিভিউ',
+    rateThis: 'এই অ্যাপটিকে রেটিং দিন',
+    rateThanks: 'ধন্যবাদ! আপনার রেটিং সংরক্ষিত হয়েছে।',
     b1: '<b>১৩</b> দেশের ফ্রি সার্ভার',
     b2: '<b>প্রিমিয়াম</b> সার্ভার',
     b3: 'এক ট্যাপে <b>কানেক্ট</b>',
@@ -144,11 +227,21 @@ var I18N = {
     faq3a: 'হ্যাঁ — উপরের Windows ডাউনলোড বাটন থেকে কম্পিউটারের ভার্সন নিন।'
   },
   en: {
-    heroTitle: 'Fast, secure <span class="gold">free VPN</span><br>Connect in one tap',
-    heroSub: 'Servers from many countries around the world — free to use. Great speed and quality, perfect for gaming too.',
-    dlAndroid: '⬇ Download for Android',
+    containsAds: 'Contains ads',
+    noRating: 'No ratings yet',
+    noRating2: 'No ratings yet',
+    sizeL: 'Size',
+    versionL: 'Version',
+    installBtn: '⬇ Install',
     dlWindows: '💻 Download for Windows',
     ver: 'Version 0.6.3 • Android 8.0+ • Updated: December 2026',
+    screenshotsH: 'Screenshots',
+    aboutH: 'About this app',
+    aboutText: 'Servers from many countries around the world — free to use. Great speed and quality, perfect for gaming too. Connect in one tap — no hassle.',
+    ratingsH: 'Ratings & reviews',
+    reviews0: '0 reviews',
+    rateThis: 'Rate this app',
+    rateThanks: 'Thanks! Your rating has been saved.',
     b1: 'Free servers in <b>13</b> countries',
     b2: '<b>Premium</b> servers',
     b3: 'One-tap <b>connect</b>',
@@ -178,11 +271,21 @@ var I18N = {
     faq3a: 'Yes — get the computer version from the Windows download button above.'
   },
   hi: {
-    heroTitle: 'तेज़, सुरक्षित <span class="gold">मुफ़्त VPN</span><br>एक टैप में कनेक्ट करें',
-    heroSub: 'दुनिया के कई देशों के सर्वर — मुफ़्त में इस्तेमाल करें। स्पीड और क्वालिटी बहुत अच्छी है, गेमिंग के लिए भी बढ़िया।',
-    dlAndroid: '⬇ Android के लिए डाउनलोड करें',
+    containsAds: 'विज्ञापन हैं',
+    noRating: 'अभी कोई रेटिंग नहीं',
+    noRating2: 'अभी कोई रेटिंग नहीं आई है',
+    sizeL: 'आकार',
+    versionL: 'संस्करण',
+    installBtn: '⬇ इंस्टॉल करें',
     dlWindows: '💻 Windows के लिए डाउनलोड करें',
     ver: 'संस्करण 0.6.3 • Android 8.0+ • अपडेट: दिसंबर 2026',
+    screenshotsH: 'स्क्रीनशॉट',
+    aboutH: 'इस ऐप के बारे में',
+    aboutText: 'दुनिया के कई देशों के सर्वर — मुफ़्त में इस्तेमाल करें। स्पीड और क्वालिटी बहुत अच्छी है, गेमिंग के लिए भी बढ़िया। एक टैप में कनेक्ट करें — कोई झंझट नहीं।',
+    ratingsH: 'रेटिंग और समीक्षाएँ',
+    reviews0: '0 समीक्षाएँ',
+    rateThis: 'इस ऐप को रेट करें',
+    rateThanks: 'धन्यवाद! आपकी रेटिंग सहेजी गई।',
     b1: '<b>13</b> देशों में मुफ़्त सर्वर',
     b2: '<b>प्रीमियम</b> सर्वर',
     b3: 'एक टैप में <b>कनेक्ट</b>',
@@ -212,8 +315,10 @@ var I18N = {
     faq3a: 'हाँ — ऊपर दिए गए Windows डाउनलोड बटन से कंप्यूटर वर्शन लें।'
   }
 };
+var currentLang = 'bn';
 function setLang(l) {
   if (!I18N[l]) l = 'bn';
+  currentLang = l;
   var d = I18N[l];
   document.querySelectorAll('[data-i18n]').forEach(function (el) {
     var k = el.getAttribute('data-i18n');
@@ -224,11 +329,36 @@ function setLang(l) {
     b.classList.toggle('active', b.getAttribute('data-lang') === l);
   });
   try { localStorage.setItem('syqa-lang', l); } catch (e) {}
+  var saved = 0;
+  try { saved = parseInt(localStorage.getItem('syqa-my-rating') || '0', 10) || 0; } catch (e) {}
+  if (saved) showThanks(saved);
 }
+function paintStars(n) {
+  document.querySelectorAll('#tapstars span').forEach(function (s) {
+    var v = parseInt(s.getAttribute('data-v'), 10);
+    s.textContent = v <= n ? '★' : '☆';
+    s.classList.toggle('on', v <= n);
+  });
+}
+function showThanks(n) {
+  paintStars(n);
+  var t = document.getElementById('ratethanks');
+  if (t) t.textContent = I18N[currentLang].rateThanks + ' (' + n + '★)';
+}
+document.querySelectorAll('#tapstars span').forEach(function (s) {
+  s.addEventListener('click', function () {
+    var n = parseInt(s.getAttribute('data-v'), 10);
+    try { localStorage.setItem('syqa-my-rating', String(n)); } catch (e) {}
+    showThanks(n);
+  });
+});
 (function () {
   var saved = 'bn';
   try { saved = localStorage.getItem('syqa-lang') || 'bn'; } catch (e) {}
   if (saved !== 'bn') setLang(saved);
+  var r = 0;
+  try { r = parseInt(localStorage.getItem('syqa-my-rating') || '0', 10) || 0; } catch (e) {}
+  if (r) showThanks(r);
 })();
 </script>
 </body>
