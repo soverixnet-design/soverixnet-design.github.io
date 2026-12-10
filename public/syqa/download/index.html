@@ -1,99 +1,98 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#061e17">
-  <link rel="icon" href="./syqa-shield.webp" type="image/webp">
-  <title>SYQA VPN ডাউনলোড</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --gold: #f0cd83;
-      --mint: #a4e7c7;
-      --muted: #b4c9bd;
-      --border: #2e5144;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: #f3fbf6;
-      background: radial-gradient(ellipse at 50% 0%, #184d37 0%, #09271e 42%, #041711 82%);
-      font: 1rem/1.65 system-ui, sans-serif;
-    }
-    main { max-width: 62rem; margin: auto; padding: 3rem 1.25rem 1.5rem; }
-    header { text-align: center; padding-bottom: 2rem; }
-    .shield { display: block; width: clamp(8.5rem, 22vw, 11rem); height: auto; margin: auto; filter: drop-shadow(0 10px 24px #020e0abb); }
-    h1 { margin: .25rem 0 0; color: var(--gold); font-size: clamp(1.85rem, 5vw, 3rem); line-height: 1.25; }
-    header p { margin: .55rem 0 0; color: var(--muted); }
-    .devices { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
-    .device {
-      display: flex; flex-direction: column; min-width: 0; padding: 1.45rem;
-      border: 1px solid var(--border); border-radius: 1.2rem;
-      background: linear-gradient(145deg, #123b30, #09271e);
-      box-shadow: 0 12px 30px #030e0a50;
-    }
-    .platform { display: flex; align-items: center; gap: .75rem; }
-    .device-symbol {
-      display: inline-grid; place-items: center; flex: 0 0 2.6rem; height: 2.6rem;
-      color: var(--mint); background: #193f33; border-radius: .72rem;
-    }
-    .phone, .computer { position: relative; display: block; border: 2px solid currentColor; }
-    .phone { width: .8rem; height: 1.25rem; border-radius: .2rem; }
-    .phone::after { content: ''; position: absolute; width: .24rem; height: 1px; background: currentColor; bottom: .1rem; left: 50%; transform: translateX(-50%); }
-    .computer { width: 1.2rem; height: .83rem; border-radius: .13rem; }
-    .computer::after { content: ''; position: absolute; width: 1.33rem; height: 2px; background: currentColor; bottom: -.3rem; left: 50%; transform: translateX(-50%); border-radius: 2px; }
-    h2 { margin: 0; font-size: 1.3rem; }
-    .platform p { margin: 0; font-size: .85rem; color: var(--muted); }
-    .instructions { margin: 1rem 0 1.25rem; color: var(--muted); }
-    .button {
-      display: flex; align-items: center; justify-content: center; gap: .65rem;
-      margin-top: auto; min-height: 3rem; padding: .65rem .85rem;
-      color: #11291b; background: var(--gold); border-radius: .75rem;
-      font-weight: 750; text-decoration: none;
-    }
-    .button:hover { background: #ffe2a6; }
-    .download-icon { position: relative; width: 1.1rem; height: .98rem; display: inline-block; flex: 0 0 1.1rem; }
-    .download-icon::before {
-      content: '↓'; position: absolute; left: 0; right: 0; top: -.43rem; text-align: center; font: bold 1.18rem/1 sans-serif;
-    }
-    .download-icon::after {
-      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: .4rem;
-      border: 2px solid currentColor; border-top: 0; border-radius: 0 0 .15rem .15rem;
-    }
-    a { color: var(--mint); }
-    a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
-    footer { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; margin-top: 1.4rem; font-size: .9rem; }
-    @media (max-width: 40rem) { main { padding-top: 1.5rem; } .device { padding: 1.15rem; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SYQA VPN — ফ্রি VPN ডাউনলোড | Soverixnet</title>
+<meta name="description" content="SYQA VPN ডাউনলোড করুন — ফ্রি ও প্রিমিয়াম সার্ভার, এক ট্যাপে কানেক্ট। Android ও Windows-এর জন্য।">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system, "Segoe UI", "Noto Sans Bengali", "Hind Siliguri", Arial, sans-serif; background:#0b0b12; color:#f2f2f5; line-height:1.7; }
+  .wrap { max-width:720px; margin:0 auto; padding:0 20px 60px; }
+  header { text-align:center; padding:48px 0 8px; }
+  .logo { display:inline-flex; align-items:center; gap:10px; font-size:28px; font-weight:800; letter-spacing:1px; }
+  .logo .bolt { width:44px; height:44px; border-radius:12px; background:linear-gradient(135deg,#f5c542,#ff8a00); display:flex; align-items:center; justify-content:center; font-size:26px; box-shadow:0 0 24px rgba(245,197,66,.45); }
+  .logo span b { background:linear-gradient(135deg,#f5c542,#ff8a00); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tagline { color:#b9b9c4; font-size:17px; margin-top:6px; }
+  .hero { text-align:center; padding:28px 0 10px; }
+  .hero h1 { font-size:34px; line-height:1.35; font-weight:800; }
+  .hero h1 .gold { color:#f5c542; }
+  .hero p { color:#b9b9c4; font-size:17px; margin:14px 0 26px; }
+  .btn { display:block; width:100%; max-width:420px; margin:10px auto; padding:16px 20px; border-radius:14px; font-size:19px; font-weight:700; text-decoration:none; text-align:center; }
+  .btn-gold { background:linear-gradient(135deg,#f5c542,#ff8a00); color:#1a1200; box-shadow:0 8px 28px rgba(245,197,66,.35); }
+  .btn-gold small { display:block; font-size:13px; font-weight:600; opacity:.75; margin-top:2px; }
+  .btn-ghost { border:1.5px solid #3a3a48; color:#e8e8ee; background:#14141d; font-size:16px; padding:13px 20px; }
+  .ver { text-align:center; color:#8a8a98; font-size:13px; margin-top:14px; }
+  .badges { display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin:30px 0 8px; }
+  .badge { background:#14141d; border:1px solid #2a2a38; border-radius:999px; padding:8px 16px; font-size:14px; color:#e8e8ee; }
+  .badge b { color:#f5c542; }
+  h2 { font-size:22px; margin:38px 0 14px; text-align:center; }
+  h2 .gold { color:#f5c542; }
+  .steps { display:grid; gap:12px; }
+  .step { background:#14141d; border:1px solid #2a2a38; border-radius:14px; padding:16px 18px; display:flex; gap:14px; align-items:flex-start; }
+  .step .n { flex:0 0 34px; height:34px; border-radius:50%; background:linear-gradient(135deg,#f5c542,#ff8a00); color:#1a1200; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:17px; }
+  .step h3 { font-size:16px; margin-bottom:2px; }
+  .step p { color:#b9b9c4; font-size:14.5px; }
+  .features { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .feat { background:#14141d; border:1px solid #2a2a38; border-radius:14px; padding:16px; text-align:center; }
+  .feat .ic { font-size:26px; }
+  .feat h3 { font-size:15.5px; margin:6px 0 2px; }
+  .feat p { color:#b9b9c4; font-size:13.5px; }
+  .faq { background:#14141d; border:1px solid #2a2a38; border-radius:14px; padding:16px 18px; margin-bottom:12px; }
+  .faq h3 { font-size:16px; margin-bottom:4px; }
+  .faq p { color:#b9b9c4; font-size:14.5px; }
+  footer { text-align:center; color:#8a8a98; font-size:13px; margin-top:44px; }
+  footer a { color:#f5c542; text-decoration:none; }
+  @media (max-width:520px){ .hero h1{font-size:28px;} .features{grid-template-columns:1fr 1fr;} }
+</style>
 </head>
 <body>
-  <main>
-    <header>
-      <img class="shield" src="./syqa-shield.webp" width="256" height="256" alt="">
-      <h1>SYQA VPN ডাউনলোড</h1>
-      <p>তোমার ডিভাইসের জন্য টেস্ট বিল্ড বেছে নাও।</p>
-    </header>
-    <div class="devices">
-      <section class="device" aria-labelledby="android">
-        <div class="platform">
-          <span class="device-symbol" aria-hidden="true"><span class="phone"></span></span>
-          <div><h2 id="android">Android</h2><p>Android 7.0 বা পরের ভার্সন</p></div>
-        </div>
-        <p class="instructions">ডাউনলোড হওয়া APK ফাইলটি খুলে ইনস্টল করো।</p>
-        <a class="button" href="https://syqa-downloads.soverixnet.workers.dev/android.apk"><span class="download-icon" aria-hidden="true"></span> Android APK ডাউনলোড</a>
-      </section>
-      <section class="device" aria-labelledby="windows">
-        <div class="platform">
-          <span class="device-symbol" aria-hidden="true"><span class="computer"></span></span>
-          <div><h2 id="windows">Windows</h2><p>ল্যাপটপ ও ডেস্কটপ</p></div>
-        </div>
-        <p class="instructions">আগে <a href="https://www.wireguard.com/install/">WireGuard for Windows</a> ইনস্টল করো। তারপর ZIP খুলে README অনুসরণ করো।</p>
-        <a class="button" href="https://syqa-downloads.soverixnet.workers.dev/windows.zip"><span class="download-icon" aria-hidden="true"></span> Windows ZIP ডাউনলোড</a>
-      </section>
-    </div>
-    <footer><a href="/syqa/privacy/">Privacy Policy</a><a href="mailto:soverixnet@gmail.com">যোগাযোগ</a></footer>
-  </main>
+<div class="wrap">
+
+  <header>
+    <div class="logo"><span class="bolt">⚡</span><span>SYQA <b>VPN</b></span></div>
+    <div class="tagline">Soverixnet</div>
+  </header>
+
+  <section class="hero">
+    <h1>দ্রুত, নিরাপদ <span class="gold">ফ্রি VPN</span><br>এক ট্যাপেই কানেক্ট</h1>
+    <p>ফ্রি ও প্রিমিয়াম সার্ভার — পছন্দের দেশ বেছে কানেক্ট করুন, কোনো ঝামেলা ছাড়াই।</p>
+    <a class="btn btn-gold" href="https://github.com/soverixnet-design/soverixnet-design.github.io/releases/download/syqa-v0.6.3/SYQA-VPN-v063.apk">⬇ Android ডাউনলোড করুন<small>APK • v0.6.3 • 42.6 MB</small></a>
+    <a class="btn btn-ghost" href="https://soverixnet.com/syqa/download/">💻 Windows ডাউনলোড</a>
+    <div class="ver">ভার্সন 0.6.3 &nbsp;•&nbsp; Android 8.0+ &nbsp;•&nbsp; আপডেট: ডিসেম্বর ২০২৬</div>
+  </section>
+
+  <div class="badges">
+    <div class="badge"><b>১৩</b> দেশের ফ্রি সার্ভার</div>
+    <div class="badge"><b>প্রিমিয়াম</b> সার্ভার</div>
+    <div class="badge">এক ট্যাপে <b>কানেক্ট</b></div>
+  </div>
+
+  <h2>ইনস্টল করবেন <span class="gold">যেভাবে</span></h2>
+  <div class="steps">
+    <div class="step"><div class="n">১</div><div><h3>APK ডাউনলোড করুন</h3><p>উপরের ডাউনলোড বাটনে চাপ দিন — ফাইলটি আপনার ফোনে নামবে।</p></div></div>
+    <div class="step"><div class="n">২</div><div><h3>ইনস্টল করুন</h3><p>ফাইলটি খুলুন। ফোন অনুমতি চাইলে “অজানা অ্যাপ ইনস্টল করার অনুমতি দিন” (Allow install from this source) চালু করুন।</p></div></div>
+    <div class="step"><div class="n">৩</div><div><h3>কানেক্ট করুন</h3><p>অ্যাপ খুলে পছন্দের সার্ভার বেছে কানেক্ট চাপুন — ব্যাস!</p></div></div>
+  </div>
+
+  <h2>কেন <span class="gold">SYQA VPN</span></h2>
+  <div class="features">
+    <div class="feat"><div class="ic">🌍</div><h3>ফ্রি সার্ভার</h3><p>১৩টি দেশের ফ্রি সার্ভার — কোনো টাকা লাগে না</p></div>
+    <div class="feat"><div class="ic">⚡</div><h3>দ্রুত গতি</h3><p>প্রিমিয়াম সার্ভারে আরও দ্রুত কানেকশন</p></div>
+    <div class="feat"><div class="ic">👆</div><h3>সহজ ব্যবহার</h3><p>এক ট্যাপেই কানেক্ট — কোনো সেটিংসের ঝামেলা নেই</p></div>
+    <div class="feat"><div class="ic">🔒</div><h3>নিরাপদ</h3><p>আপনার কানেকশন সুরক্ষিত থাকে</p></div>
+  </div>
+
+  <h2>সাধারণ <span class="gold">প্রশ্ন</span></h2>
+  <div class="faq"><h3>এটা কি ফ্রি?</h3><p>হ্যাঁ — ফ্রি সার্ভার সম্পূর্ণ ফ্রি। প্রিমিয়াম সার্ভারও সবার জন্য খোলা।</p></div>
+  <div class="faq"><h3>Play Store-এ কবে আসবে?</h3><p>শীঘ্রই আসছে। আপাতত এই ওয়েবসাইট থেকে সরাসরি ডাউনলোড করে ব্যবহার করুন।</p></div>
+  <div class="faq"><h3>Windows-এ চলবে?</h3><p>হ্যাঁ — উপরের Windows ডাউনলোড বাটন থেকে কম্পিউটারের ভার্সন নিন।</p></div>
+
+  <footer>
+    © 2026 Soverixnet • SYQA VPN<br>
+    <a href="https://soverixnet.com">soverixnet.com</a>
+  </footer>
+
+</div>
 </body>
 </html>
